@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#203c32">
+  <meta name="description" content="SQL Army: 300 free, hands-on SQL missions. Build your skills from your first SELECT to advanced analytics. No account required.">
+  <title>SQL Army — Train your query skills</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="cases.js" defer></script>
+  <script src="exercises-foundations.js" defer></script>
+  <script src="exercises-investigations.js" defer></script>
+  <script src="exercises-advanced.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section id="landing" aria-label="SQL Army">
+    <header class="landing-header"><a class="brand" href="./" aria-label="SQL Army home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SQL ARMY</a><span class="header-note">THE SQL TRAINING GROUND</span><button class="nav-link" data-action="case-list">Mission library <span aria-hidden="true">↗</span></button></header>
+    <div class="hero-grid">
+      <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> OPEN TO EVERYONE. BUILT FOR PRACTICE.</p><h1>Build your SQL.<br><em>Earn your stripes.</em></h1><p class="hero-description">Real queries. Fictional investigations. A little persistence.<br> Turn raw data into answers, one mission at a time.</p>
+        <div class="welcome-actions"><button id="start-button" class="outline-button primary-button">Start training <span aria-hidden="true">↗</span></button><button class="text-link" data-action="case-list">Browse all exercises</button></div><p id="free-course-note" class="free-course-note">300 free exercises · No account needed</p>
+        <div class="hero-stats"><div><strong>300</strong><span>hands-on missions</span></div><div><strong>03</strong><span>skill levels</span></div><div><strong>100%</strong><span>free to explore</span></div></div>
+      </div>
+      <div class="training-preview" aria-label="Example SQL training mission"><div class="preview-top"><span><span class="status-dot"></span> TRAINING TERMINAL</span><span>SQL / 001</span></div><div class="preview-brief"><span class="eyebrow">YOUR FIRST OBJECTIVE</span><h2>Find the signal<br>in the data.</h2><p>Every good investigation starts with a query.</p></div><div class="code-preview"><div class="code-label">QUERY.SQL <span>SQLite</span></div><pre><span class="line-number">01</span> <b>SELECT</b> Name, Address
+<span class="line-number">02</span> <b>FROM</b> subscribers
+<span class="line-number">03</span> <b>LIMIT</b> <em>3</em>;</pre><div class="preview-result"><span>✓ Query complete</span><span>3 rows returned</span></div></div><div class="preview-bottom"><span>READ. QUERY. DISCOVER.</span><span aria-hidden="true">↗</span></div></div>
+    </div>
+    <section class="training-path" aria-label="Training levels"><div class="path-intro"><span class="eyebrow">CHOOSE YOUR NEXT CHALLENGE</span><h2>A path from curious<br>to confident.</h2></div><div class="path-step"><span>01 / BEGINNER</span><h3>Basic training</h3><p>SELECT, filters, sorting<br>and your first useful answers.</p><small>80 EXERCISES</small></div><div class="path-step"><span>02 / INTERMEDIATE</span><h3>Connect the clues</h3><p>Joins, summaries, subqueries<br>and patterns across tables.</p><small>112 EXERCISES</small></div><div class="path-step"><span>03 / ADVANCED</span><h3>Go beyond the obvious</h3><p>Window functions, CTEs<br>and deeper analysis.</p><small>108 EXERCISES</small></div></section>
+    <footer><span>SQL ARMY <span class="footer-divider">/</span> Practice makes progress.</span><button class="footer-link" data-action="credits">About &amp; credits</button></footer>
+  </section>
+
+  <main id="game" hidden>
+    <header class="workspace-header"><button class="brand" data-action="home" aria-label="SQL Army home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SQL ARMY</button><div class="workspace-context"><span class="eyebrow">TRAINING GROUND</span><span id="active-mission">Your next mission</span></div><button class="nav-link" data-action="case-list">All exercises <span aria-hidden="true">↗</span></button></header>
+    <nav class="main-tabs" role="tablist" aria-label="Training workspace" aria-orientation="vertical">
+      <button role="tab" aria-selected="true" aria-controls="brief-panel" id="brief-tab" data-tab="brief"><span class="tab-number" aria-hidden="true">01</span>Brief</button>
+      <button role="tab" aria-selected="false" aria-controls="sql-panel" id="sql-tab" data-tab="sql"><span class="tab-number" aria-hidden="true">02</span>SQL</button>
+      <button role="tab" aria-selected="false" aria-controls="results-panel" id="results-tab" data-tab="results"><span class="tab-number" aria-hidden="true">03</span>Results</button>
+      <button role="tab" aria-selected="false" aria-controls="guide-panel" id="guide-tab" data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c4-1 6-1 9 1 3-2 5-2 9-1v16c-4-1-6-1-9 1-3-2-5-2-9-1zM12 5v16M6 8l3 1M6 12l3 1M15 9l3-1M15 13l3-1"/></svg>Guide</button>
+      <button role="tab" aria-selected="false" aria-controls="profile-panel" id="profile-tab" data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="12" cy="9" r="3" class="cutout"/><path d="M6 19c0-7 12-7 12 0" class="cutout"/></svg>Progress</button>
+    </nav>
+
+    <section id="brief-panel" class="tab-panel" role="tabpanel" aria-labelledby="brief-tab">
+      <div class="mission">
+        <span class="eyebrow">MISSION INTELLIGENCE</span><h2>Your next objective.</h2><p id="case-meta" class="case-meta"></p>
+        <p id="mission-text" class="mission-text"></p>
+        <p class="muted">Use SQL to retrieve the data and submit the resulting table.</p>
+        <button class="outline-button primary-button" data-action="continue">Open SQL editor <span aria-hidden="true">↗</span></button><p><button class="text-link" data-action="case-list">Choose another mission</button></p>
+      </div>
+    </section>
+
+    <section id="sql-panel" class="tab-panel sql-workspace" role="tabpanel" aria-labelledby="sql-tab" hidden>
+      <div class="editor-wrap">
+        <div class="editor-heading"><span>QUERY.SQL</span><span>SQLite <span class="status-dot"></span></span></div>
+        <textarea id="query-editor" aria-label="SQL query" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="editor-placeholder" id="editor-placeholder">Type SQL here or click the fragments below.<br>Need a hint? Check out the Guide tab.<br>Press Ctrl + Enter to run your query.</div>
+      </div>
+      <div class="editor-toolbar">
+        <button class="icon-button semicolon" data-insert=";" aria-label="Add semicolon">;</button>
+        <button class="execute-button" id="execute-button" title="Execute query (Ctrl+Enter)"><span class="play-icon" aria-hidden="true"></span>Execute</button>
+        <span class="toolbar-space"></span>
+        <button class="icon-button" data-action="clear" aria-label="Clear query" title="Clear query"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7zM4 4h16v2H4zM9 2h6v2H9z"/></svg></button>
+        <button class="icon-button" data-action="backspace" aria-label="Delete last fragment" title="Delete last fragment"><svg viewBox="0 0 28 24"><path d="M9 3h16v18H9L1 12z"/><path d="m12 8 8 8m0-8-8 8" stroke="#33344b" stroke-width="2.5" fill="none"/></svg></button>
+      </div>
+      <div class="builder-grid">
+        <section class="brief-box">
+          <div class="sub-tabs"><button class="selected" data-action="brief">Brief</button></div>
+          <div class="brief-box-content" id="small-brief"></div>
+        </section>
+        <section class="fragment-box">
+          <div class="sub-tabs" role="tablist" aria-label="Query fragments">
+            <button role="tab" aria-selected="true" data-fragments="table">Table</button><button role="tab" aria-selected="false" data-fragments="keywords">Keywords</button><button role="tab" aria-selected="false" data-fragments="filters">Filters &amp; Values</button>
+          </div>
+          <div class="fragment-content">
+            <div class="clauses" aria-label="SQL clauses">
+              <button data-insert="SELECT">SELECT</button><button data-insert="FROM">FROM</button><button data-insert="WHERE">WHERE</button><button data-insert="GROUP BY">GROUP BY</button><button data-insert="HAVING">HAVING</button><button data-insert="ORDER BY">ORDER BY</button>
+            </div>
+            <div id="fragments-content"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="results-panel" class="tab-panel" role="tabpanel" aria-labelledby="results-tab" hidden>
+      <div id="results-content"></div>
+    </section>
+
+    <section id="guide-panel" class="tab-panel guide-panel" role="tabpanel" aria-labelledby="guide-tab" hidden>
+      <p class="muted">Select any of the topics below to expand for details.</p>
+      <details class="case-hint"><summary>A hint for your current mission</summary><p id="case-hint"></p></details>
+      <label class="sr-only" for="guide-search">Search SQL guide</label><input id="guide-search" type="search" placeholder="Search the SQL guide: joins, dates, ranking…"><p id="guide-count" class="case-count" aria-live="polite"></p>
+      <div id="guide-topics"></div>
+    </section>
+
+    <section id="profile-panel" class="tab-panel profile-panel" role="tabpanel" aria-labelledby="profile-tab" hidden>
+      <div class="profile-emblem" aria-hidden="true">↗</div>
+      <h2 id="profile-name">Your training record</h2><p id="profile-rank">SQL Recruit</p>
+      <p class="muted">Every exercise is free and unlocked.</p>
+      <div class="progress-info"><span id="progress-text"></span><progress id="case-progress" value="0" max="300"></progress></div>
+      <div id="difficulty-progress" class="difficulty-progress"></div>
+      <div class="profile-actions"><button class="outline-button" data-action="case-list">All exercises</button><button class="outline-button" data-action="home">Return to home</button></div>
+      <ul class="profile-menu"><li><button class="text-link" data-action="credits">About &amp; credits</button></li><li><button class="text-link" data-action="privacy">Privacy &amp; saved progress</button></li><li><button class="text-link" data-action="reset">Reset progress</button></li></ul>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><button id="close-modal" class="modal-close" aria-label="Close dialog">×</button><div class="modal-inner"><h2 id="modal-title"></h2><div id="modal-content"></div></div></dialog>
+  <div id="announcement" role="status" aria-live="polite" class="sr-only"></div>
+</body>
+</html>
